@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Hospital Bed and Blood Information System</title>
+    <meta
+      name="description"
+      content="Track live hospital bed availability, blood stock levels, and user requests during emergencies."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+    <main class="shell">
+      <section class="hero card">
+        <div>
+          <span class="eyebrow">Emergency response dashboard</span>
+          <h1>Real-time hospital bed and blood information system</h1>
+          <p class="lead">
+            Monitor bed availability, ICU capacity, ventilator access, and blood stock levels from a single live view.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div>
+            <p class="panel-label">Connection status</p>
+            <strong id="mode-label">Loading...</strong>
+          </div>
+          <div>
+            <p class="panel-label">Last refresh</p>
+            <strong id="updated-label">--</strong>
+          </div>
+          <div>
+            <p class="panel-label">Live update cadence</p>
+            <strong>Every 5 seconds</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-grid" id="metrics-grid"></section>
+
+      <section class="content-grid">
+        <article class="card stack">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Hospital network</span>
+              <h2>Live bed availability</h2>
+            </div>
+            <button class="ghost-button" id="refresh-button" type="button">Refresh now</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hospital</th>
+                  <th>City</th>
+                  <th>Beds</th>
+                  <th>ICU</th>
+                  <th>Ventilators</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody id="hospital-table"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="stack">
+          <article class="card stack">
+            <div class="section-header">
+              <div>
+                <span class="eyebrow">Blood bank</span>
+                <h2>Stock by blood group</h2>
+              </div>
+            </div>
+            <div class="blood-list" id="blood-list"></div>
+          </article>
+
+          <article class="card stack">
+            <div class="section-header">
+              <div>
+                <span class="eyebrow">User intake</span>
+                <h2>Register an emergency request</h2>
+              </div>
+            </div>
+            <form id="request-form" class="form-grid">
+              <label>
+                Full name
+                <input name="fullName" type="text" placeholder="Patient or attendant name" required />
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" placeholder="+1 555 000 0000" required />
+              </label>
+              <label>
+                Role
+                <select name="role" required>
+                  <option>Patient</option>
+                  <option>Attendant</option>
+                  <option>Volunteer</option>
+                  <option>Coordinator</option>
+                </select>
+              </label>
+              <label>
+                Requested service
+                <input name="requestedService" type="text" placeholder="Bed, blood, ambulance, ICU" required />
+              </label>
+              <label>
+                Preferred blood group
+                <input name="preferredBloodGroup" type="text" placeholder="O+ / A- / B+" />
+              </label>
+              <label>
+                Preferred hospital
+                <input name="hospitalPreference" type="text" placeholder="Hospital name" />
+              </label>
+              <button class="primary-button" type="submit">Submit request</button>
+              <p class="form-message" id="form-message"></p>
+            </form>
+          </article>
+
+          <article class="card stack">
+            <div class="section-header">
+              <div>
+                <span class="eyebrow">Activity feed</span>
+                <h2>Recent user records</h2>
+              </div>
+            </div>
+            <div class="activity-list" id="activity-list"></div>
+          </article>
+        </aside>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
